@@ -1,4 +1,4 @@
-// Переменные, нужные для работы функционала
+﻿// Переменные, нужные для работы функционала
 
 // элементы формы расчета
 const fromInput = document.getElementById('from');
@@ -38,10 +38,10 @@ const MIN_BY_SIZE = {xs: 149, s: 199, m: 249, l: 349, xl: 499, max: 999};
 
 // Запускаем стартовый функционал работы карт
 ymaps.ready(() => {
-    // Создаем карту с центром в Москве.
+    // Создаем карту с центром в пос. Крестцы и приближением 6.5 (сразу и Санкт-Петербург и Москва видны на карте).
     map = new ymaps.Map('map', {
-        center: [55.751244, 37.618423],
-        zoom: 5,
+        center: [58.251652, 32.511619],
+        zoom: 6.5,
         controls: ['zoomControl']
     });
 
@@ -64,18 +64,15 @@ ymaps.ready(() => {
         input.addEventListener('change', () => {
             calcButton.disabled = !(fromInput.value && toInput.value);
             renderInfo();
+            clear_route(mapRoute)
         });
     });
-
 });
 
 // Основной расчет: строим маршрут и считаем стоимость.
 calcButton.addEventListener('click', () => {
     // Удаляем старый маршрут с карты.
-    if (mapRoute) {
-        map.geoObjects.remove(mapRoute);
-        mapRoute = null;
-    }
+    clear_route(mapRoute);
 
     // Создаем новый маршрут по введенным точкам.
     mapRoute = new ymaps.multiRouter.MultiRoute({referencePoints: [fromInput.value, toInput.value]}, {boundsAutoApply: false});
@@ -83,59 +80,67 @@ calcButton.addEventListener('click', () => {
     // Добавляем новый маршрут на карту.
     map.geoObjects.add(mapRoute);
 
+    // Успешно получили маршрут — берём дистанцию и время.
+    mapRoute.model.events.add('requestsuccess', () => {
+        try {
+            // Берем активный маршрут (основной).
+            const activeRoute = mapRoute.getActiveRoute();
+            if (!activeRoute) {
+                return failedCalculation();
+            }
+
+            // Извлекаем расстояние и длительность.
+            const km = activeRoute.properties.get('distance').value / 1000;
+            // Считаем цену: тариф * км, округляем вверх.
+            const size = document.querySelector('.main-size-card.is-active').dataset.value;
+            // Применяем минимальный порог.
+            let total = Math.max(MIN_BY_SIZE[size], Math.ceil(km * RATES[size]));
+            // Просчитываем длительность доставки
+            let duration = Math.min(30, 1 + Math.ceil(km / 80));
+            // Увеличиваем на 15% и сокращаем время на 30%
+            const speed = document.querySelector('.main-speed-card.is-active').dataset.value;
+            if (speed === 'fast') {
+                total = Math.ceil(total * 1.15);
+                duration = Math.ceil(duration - (duration * 0.30));
+}
+
+            calculation = {
+                from: fromInput.value,
+                to: toInput.value,
+                size: size,
+                distance: km.toFixed(1),
+                duration: duration,
+                rate: RATES[size],
+                total: total,
+                speed: speed
+            };
+
+            // Выводим результат на экран.
+            renderInfo({
+                distanceText: `${calculation.distance} км`,
+                durationText: `${calculation.duration} дн.`,
+                rateText: `${calculation.rate} ₽/км`,
+                totalText: `${calculation.total} ₽`
+            });
+
+            submitButton.disabled = false;
+        } catch (err) {
+            failedCalculation();
+        }
+    });
+
+    // Ошибка запроса маршрута.
+    mapRoute.model.events.add('requestfail', failedCalculation);
+
 });
 
-// Успешно получили маршрут — берём дистанцию и время.
-mapRoute.model.events.add('requestsuccess', () => {
-    try {
-        // Берем активный маршрут (основной).
-        const activeRoute = mapRoute.getActiveRoute();
-        if (!activeRoute) {
-            return failedCalculation();
-        }
-
-        // Извлекаем расстояние и длительность.
-        const km = activeRoute.properties.get('distance').value / 1000;
-        // Считаем цену: тариф * км, округляем вверх.
-        const size = document.querySelector('.main-size-card.is-active').dataset.value;
-        // Применяем минимальный порог.
-        let total = Math.max(MIN_BY_SIZE[size], Math.ceil(km * RATES[size]));
-        // Просчитываем длительность доставки
-        let duration = Math.min(30, 1 + Math.ceil(km / 80));
-        // Увеличиваем на 15% и сокращаем время на 30%
-        const speed = document.querySelector('.main-speed-card.is-active').dataset.value;
-        if (speed === 'fast') {
-            total = Math.ceil(total * 1.15);
-            duration = Math.ceil(duration - (duration * 0.30));
-        }
-
-        calculation = {
-            from: fromInput.value,
-            to: toInput.value,
-            size: size,
-            distance: km.toFixed(1),
-            duration: duration,
-            rate: RATES[size],
-            total: total,
-            speed: speed
-        };
-
-        // Выводим результат на экран.
-        renderInfo({
-            distanceText: `${calculation.distance} км`,
-            durationText: `${calculation.duration} дн.`,
-            rateText: `${calculation.rate} ₽/км`,
-            totalText: calculation.total
-        });
-
-        submitButton.disabled = false;
-    } catch (err) {
-        failedCalculation();
+// Функция удаления маршрута
+function clear_route(mapRoute) {
+    if (mapRoute) {
+        map.geoObjects.remove(mapRoute);
+        mapRoute = null;
     }
-});
-
-// Ошибка запроса маршрута.
-mapRoute.model.events.add('requestfail', failedCalculation);
+}
 
 // Вывод значений просчета в форму
 function renderInfo(info = null) {
@@ -183,12 +188,10 @@ submitButton.addEventListener('click', async () => {
         customer: {name, phone, comment},
         createdAt: new Date().toISOString()
     };
-    console.log('Заказ: ' + payload.id, payload);
+    console.log('Заказ: ' + payload.id, payload, calculation);
     orderId.textContent = payload.id;
 
     // Переключаем UI на экран успеха.
     orderForm.style.display = 'none';
     orderSuccess.classList.add('is-visible');
 });
-
-

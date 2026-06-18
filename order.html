@@ -1,29 +1,28 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0" />
     <title>Оформление доставки</title>
 
-    <link rel="stylesheet" href="styles/base.css"/>
-    <link rel="stylesheet" href="styles/base_adaptive.css"/>
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/base_adaptive.css" />
 
-    <link rel="stylesheet" href="styles/order.css"/>
-    <link rel="stylesheet" href="styles/order_adaptive.css"/>
+    <link rel="stylesheet" href="styles/order.css" />
+    <link rel="stylesheet" href="styles/order_adaptive.css" />
 
-    <script src="https://testologia.ru/ymc_min.js" data-apikey="04d24b68-8fae-45e5-8af8-09104445cd8a" data-suggest-apikey="844379f9-22e6-4412-b838-30faaf2f2e4f"></script>
+    <script src="scripts/ymc_min.js" data-apikey="49a13b42-a857-409b-b8fd-e9f1a53e1c1a" data-suggest-apikey="81f6a96a-011d-4603-9950-a48c90a04e99"></script>
 </head>
 <body>
     <div id="map"></div>
+
     <header class="header">
         <a class="header-brand" href="./index.html">
             <div class="header-logo">D</div>
             <div class="header-title">Dostaffkin</div>
         </a>
-
         <nav class="header-menu">
-            <a class="header-brand" href="./index.html"></a>
-            <a class="header-link" href="./order.html">Оформить <span>доставку</span></a>
+            <a class="header-link" href="#">Оформить <span>доставку</span></a>
             <a class="header-link" href="./track.html">Отследить <span>посылку</span></a>
         </nav>
     </header>
@@ -33,23 +32,25 @@
             <div class="main-title">Оформление доставки</div>
             <div class="main-text">Выберите параметры для расчета отправления</div>
         </div>
+
         <div class="main-content">
             <div class="main-route">
                 <div class="main-block-title">Маршрут</div>
                 <div class="main-fields">
                     <div class="main-field" id="fromField">
                         <div class="main-pin"></div>
-                        <input id="from" placeholder="Откуда: начните вводить адрес" autocomplete="off"/>
+                        <input id="from" placeholder="Откуда: начните вводить адрес" autocomplete="off" />
                         <div class="main-ac" id="fromAc" role="listbox" aria-label="Подсказки адресов"></div>
                     </div>
 
                     <div class="main-field" id="toField">
                         <div class="main-pin"></div>
-                        <input id="to" placeholder="Куда: начните вводить адрес" autocomplete="off"/>
+                        <input id="to" placeholder="Куда: начните вводить адрес" autocomplete="off" />
                         <div class="main-ac" id="toAc" role="listbox" aria-label="Подсказки адресов"></div>
                     </div>
                 </div>
             </div>
+
             <div class="main-package">
                 <div class="main-block-title">Размер посылки</div>
 
@@ -60,7 +61,7 @@
                             <div class="main-size-rate">9 ₽/км</div>
                         </div>
                         <div class="main-size-media">
-                            <img src="images/sizes/xs.png" alt="Короб XS"/>
+                            <img src="images/sizes/xs.png" alt="Короб XS" />
                         </div>
                         <div class="main-size-description">17×12×9 см,<br>до 0.5 кг</div>
                     </div>
@@ -71,7 +72,7 @@
                             <div class="main-size-rate">13 ₽/км</div>
                         </div>
                         <div class="main-size-media">
-                            <img src="images/sizes/s.png" alt="Короб S"/>
+                            <img src="images/sizes/s.png" alt="Короб S" />
                         </div>
                         <div class="main-size-description">23×19×10 см,<br>до 2 кг</div>
                     </div>
@@ -82,7 +83,7 @@
                             <div class="main-size-rate">20 ₽/км</div>
                         </div>
                         <div class="main-size-media">
-                            <img src="images/sizes/m.png" alt="Короб M"/>
+                            <img src="images/sizes/m.png" alt="Короб M" />
                         </div>
                         <div class="main-size-description">33×25×15 см,<br>до 5 кг</div>
                     </div>
@@ -93,7 +94,7 @@
                             <div class="main-size-rate">27 ₽/км</div>
                         </div>
                         <div class="main-size-media">
-                            <img src="images/sizes/l.png" alt="Короб L"/>
+                            <img src="images/sizes/l.png" alt="Короб L" />
                         </div>
                         <div class="main-size-description">31×25×38 см,<br>до 12 кг</div>
                     </div>
@@ -104,7 +105,7 @@
                             <div class="main-size-rate">35 ₽/км</div>
                         </div>
                         <div class="main-size-media">
-                            <img src="images/sizes/xl.png" alt="Короб XL"/>
+                            <img src="images/sizes/xl.png" alt="Короб XL" />
                         </div>
                         <div class="main-size-description">60×35×30 см,<br>до 18 кг</div>
                     </div>
@@ -115,30 +116,33 @@
                             <div class="main-size-rate">70 ₽/км</div>
                         </div>
                         <div class="main-size-media main-size-media-palleta">
-                            <img src="images/sizes/max.png" alt="Паллета"/>
+                            <img src="images/sizes/max.png" alt="Паллета" />
                         </div>
                         <div class="main-size-description">120×120×80 см,<br>до 200 кг</div>
                     </div>
                 </div>
             </div>
+
+            <div class="main-calculate-block">
+                <button id="calc" class="button calculate-button" type="button" disabled>Рассчитать</button>
+            </div>
+
             <div class="main-speed">
                 <div class="main-block-title">Скорость доставки</div>
 
                 <div class="main-speeds">
                     <div class="main-speed-card is-active" data-value="regular">
-                        <img class="main-speed-media" src="images/icons/regular.svg" alt="Regular"/>
+                        <img class="main-speed-media" src="images/icons/regular.svg" alt="Regular" />
                         <div class="main-speed-description">Обычная</div>
                     </div>
                     <div class="main-speed-card" data-value="fast">
-                        <img class="main-speed-media" src="images/icons/fast.svg" alt="Fast"/>
+                        <img class="main-speed-media" src="images/icons/fast.svg" alt="Fast" />
                         <div class="main-speed-description">Приоритетная</div>
                     </div>
 
                 </div>
             </div>
-            <div class="main-calculate-block">
-                <button id="calc" class="button calculate-button" type="button" disabled>Рассчитать</button>
-            </div>
+
             <div class="main-result" id="result">
                 <div class="main-result-title">Расчеты вашего заказа</div>
                 <div class="main-result-lines">
@@ -151,6 +155,7 @@
                     <div class="main-price-value" id="totalValue">—</div>
                 </div>
             </div>
+
             <div class="main-order-box">
                 <div class="main-order-form" id="orderForm">
                     <div class="main-order-title">Оформление доставки</div>
@@ -158,10 +163,11 @@
                         <div class="main-block-title">Контакты</div>
                         <div class="order-fields">
                             <div class="main-field">
-                                <input id="customerName" placeholder="Ваше имя" autocomplete="off"/>
+                                <input id="customerName" placeholder="Ваше имя" autocomplete="off" />
                             </div>
                             <div class="main-field">
-                                <input id="customerPhone" placeholder="Ваш телефон" autocomplete="off" inputmode="tel"/>
+                                <input id="customerPhone" placeholder="Ваш телефон" autocomplete="off"
+                                       inputmode="tel" />
                             </div>
                         </div>
                     </div>
@@ -171,7 +177,8 @@
                             <textarea id="comment" placeholder="Детали доставки и комментарии"></textarea>
                         </div>
                     </div>
-                    <button id="submit" class="button main-submit-request" type="button" disabled>Отправить
+                    <button id="submit" class="button main-submit-request" type="button" disabled>
+                        Отправить
                         заявку
                     </button>
                 </div>
@@ -185,5 +192,7 @@
             </div>
         </div>
     </aside>
+
+    <script src="scripts/order.js"></script>
 </body>
 </html>
